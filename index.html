@@ -40,6 +40,28 @@
         #products h2,#compliance h2,#about h2,#faq h2{font-weight:900;text-transform:uppercase}
         #products p,#compliance ul,#about p,#mission-vision p,#faq p{color:#cbd5d1}
         #products article,#compliance .border,#about .border,#mission-vision .border,#faq details{background:#151d19;border-color:#24332c}
+        /* Aerial container ship */
+        #products{background:repeating-linear-gradient(172deg,#0b3a4a 0 38px,#0d4152 38px 76px)}
+        .ship-pin{position:relative;padding:56px max(16px,calc((100% - 1216px)/2))}
+        .ship-head h2{font-size:30px}.ship-head p{margin-top:8px}
+        .sea{margin:20px 0;height:clamp(90px,22vh,170px)}
+        .ship{display:block;height:100%;width:auto;max-width:100%;margin:0 auto}
+        .cargo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+        .cargo article{position:relative}
+        .cargo article:nth-child(2){z-index:2}.cargo article:nth-child(3){z-index:3}.cargo article:nth-child(4){z-index:4}
+        .anim .ship-track{height:260vh}
+        .anim .ship-track .ship-pin{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0}
+        .anim .ship-track .ship{margin:0;max-width:none;will-change:transform}
+        .anim .cargo article{will-change:transform}
+        @media (max-width:767px){
+            .sea{margin:10px 0;height:clamp(64px,13vh,110px)}
+            .cargo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+            .cargo article img{height:clamp(56px,9vh,90px)}
+            .cargo article>div{padding:10px}
+            .cargo article h3{font-size:14px;line-height:1.2}
+            .cargo article p{font-size:12px;line-height:1.35}
+            .ship-head h2{font-size:22px}.ship-head p{font-size:13px}
+        }
     </style>
 </head>
 <body class="text-gray-900">
@@ -116,13 +138,14 @@
     </section>
 
     <!-- Products Section -->
-    <section id="products" class="bg-gray-50">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-            <h2 class="text-3xl font-bold">Product Categories</h2>
+    <section id="products" class="ship-track">
+        <div class="ship-pin">
+            <div class="ship-head"><h2 class="text-3xl font-bold">Product Categories</h2>
             <p class="mt-2 text-gray-600 max-w-2xl">
                 Focus on high‑quality industrials and consumer goods. Add or edit as needed.
-            </p>
-            <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            </p></div>
+            <div class="sea"><svg class="ship" viewBox="0 0 640 164" aria-hidden="true"><g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"><path d="M66 56 C42 48 26 36 4 14"/><path d="M66 108 C42 116 26 128 4 150"/><path d="M58 82 H6" stroke-dasharray="14 12"/></g><path d="M62 34 Q62 22 78 22 H505 Q580 30 634 82 Q580 134 505 142 H78 Q62 142 62 130 Z" fill="#1f2937" stroke="#e5e7eb" stroke-width="3"/><path d="M74 34 H503 Q562 42 610 82 Q562 122 503 130 H74 Z" fill="#374151"/><rect x="86" y="40" width="48" height="84" rx="6" fill="#f9fafb"/><rect x="118" y="30" width="14" height="104" rx="3" fill="#d1d5db"/><rect x="96" y="66" width="18" height="32" rx="3" fill="#059669"/><rect x="150" y="38" width="38" height="19" rx="2" fill="#059669"/><rect x="150" y="60" width="38" height="19" rx="2" fill="#2563eb"/><rect x="150" y="82" width="38" height="19" rx="2" fill="#059669"/><rect x="150" y="104" width="38" height="19" rx="2" fill="#2563eb"/><rect x="192" y="38" width="38" height="19" rx="2" fill="#0d9488"/><rect x="192" y="60" width="38" height="19" rx="2" fill="#dc2626"/><rect x="192" y="82" width="38" height="19" rx="2" fill="#0d9488"/><rect x="192" y="104" width="38" height="19" rx="2" fill="#dc2626"/><rect x="234" y="38" width="38" height="19" rx="2" fill="#e5e7eb"/><rect x="234" y="60" width="38" height="19" rx="2" fill="#f59e0b"/><rect x="234" y="82" width="38" height="19" rx="2" fill="#e5e7eb"/><rect x="234" y="104" width="38" height="19" rx="2" fill="#f59e0b"/><rect x="276" y="38" width="38" height="19" rx="2" fill="#e5e7eb"/><rect x="276" y="60" width="38" height="19" rx="2" fill="#f59e0b"/><rect x="276" y="82" width="38" height="19" rx="2" fill="#e5e7eb"/><rect x="276" y="104" width="38" height="19" rx="2" fill="#f59e0b"/><rect x="318" y="38" width="38" height="19" rx="2" fill="#2563eb"/><rect x="318" y="60" width="38" height="19" rx="2" fill="#059669"/><rect x="318" y="82" width="38" height="19" rx="2" fill="#2563eb"/><rect x="318" y="104" width="38" height="19" rx="2" fill="#059669"/><rect x="360" y="38" width="38" height="19" rx="2" fill="#dc2626"/><rect x="360" y="60" width="38" height="19" rx="2" fill="#0d9488"/><rect x="360" y="82" width="38" height="19" rx="2" fill="#dc2626"/><rect x="360" y="104" width="38" height="19" rx="2" fill="#0d9488"/><rect x="402" y="38" width="38" height="19" rx="2" fill="#dc2626"/><rect x="402" y="60" width="38" height="19" rx="2" fill="#0d9488"/><rect x="402" y="82" width="38" height="19" rx="2" fill="#dc2626"/><rect x="402" y="104" width="38" height="19" rx="2" fill="#0d9488"/><rect x="444" y="38" width="38" height="19" rx="2" fill="#f59e0b"/><rect x="444" y="60" width="38" height="19" rx="2" fill="#e5e7eb"/><rect x="444" y="82" width="38" height="19" rx="2" fill="#f59e0b"/><rect x="444" y="104" width="38" height="19" rx="2" fill="#e5e7eb"/><rect x="486" y="38" width="38" height="19" rx="2" fill="#059669"/><rect x="486" y="60" width="38" height="19" rx="2" fill="#2563eb"/><rect x="486" y="82" width="38" height="19" rx="2" fill="#059669"/><rect x="486" y="104" width="38" height="19" rx="2" fill="#2563eb"/><circle cx="562" cy="82" r="9" fill="#9ca3af"/></svg></div>
+            <div class="cargo">
                 <article class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
                     <img src="https://images.unsplash.com/photo-1494415859740-21e878dd929d?q=80&w=1200&auto=format&fit=crop" 
                          alt="Oil & Gas Equipment" class="h-44 w-full object-cover">
@@ -331,6 +354,7 @@
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             document.documentElement.classList.add('anim');
             const track=document.querySelector('.doors-track'), sides=[...document.querySelectorAll('.side-track')], rowOf=t=>t.querySelector('.side-row'), over=r=>Math.max(0,r.scrollWidth-innerWidth);
+            const sea=document.querySelector('.ship-track'), pin=sea.querySelector('.ship-pin'), ship=sea.querySelector('.ship'), cargo=[...sea.querySelectorAll('.cargo article')];
             const clamp=v=>Math.max(0,Math.min(1,v));
             const progress=t=>clamp((64-t.getBoundingClientRect().top)/Math.max(1,t.offsetHeight-innerHeight+64));
             function draw(){
@@ -339,9 +363,18 @@
                 track.querySelector('.door.r').style.transform='translateX(' + o + '%)';
                 track.querySelector('.hint').style.opacity=o?0:1;
                 sides.forEach(t=>{ const r=rowOf(t); r.style.transform='translateX(' + (-progress(t)*over(r)) + 'px)'; });
+                // ship sails left to right; each card rides with it until it reaches its own place
+                if (sea.classList.contains('ship-track')) {
+                    const mid=c=>c.offsetLeft+c.offsetWidth/2, end=Math.max(...cargo.map(mid));
+                    const x=clamp((progress(sea)-.04)/.8)*end;
+                    ship.style.transform='translateX(' + (Math.min(x, pin.clientWidth-ship.clientWidth/2-8)-ship.clientWidth/2-ship.parentElement.offsetLeft) + 'px)';
+                    cargo.forEach(c=>c.style.transform='translateX(' + Math.min(0,x-mid(c)) + 'px)');
+                }
                 document.getElementById('mq').style.transform='translateX(' + (-(scrollY*.4)%600) + 'px)';
             }
-            function size(){ sides.forEach(t=>t.style.height=(innerHeight+over(rowOf(t)))+'px'); draw(); }
+            function size(){ sides.forEach(t=>t.style.height=(innerHeight+over(rowOf(t)))+'px'); fit(); draw(); }
+            // very short screens: show the plain grid instead of pinning
+            function fit(){ sea.classList.add('ship-track'); if(pin.scrollHeight>pin.clientHeight+2){ sea.classList.remove('ship-track'); [ship,...cargo].forEach(e=>e.style.transform=''); } }
             addEventListener('scroll',draw,{passive:true}); addEventListener('resize',size); addEventListener('load',size); size();
             // keyboard users: a focused link inside the doors or cards scrolls into view
             track.querySelectorAll('.doors-inside a').forEach(a=>a.addEventListener('focus',()=>scrollTo(0,track.offsetTop+(track.offsetHeight-innerHeight))));
