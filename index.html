@@ -37,9 +37,9 @@
         #home,#sourcing,#services,#products,#compliance,#about,#mission,#vision,#faq{scroll-margin-top:64px}
         #services,#products,#compliance,#about,#mission-vision,#faq{background:#0b0f0d;color:#fff}
         #products,#compliance,#faq{background:#111714}
-        #services h2,#products h2,#compliance h2,#about h2,#faq h2{font-weight:900;text-transform:uppercase}
-        #services p,#products p,#compliance ul,#about p,#mission-vision p,#faq p{color:#cbd5d1}
-        #services .border,#products article,#compliance .border,#about .border,#mission-vision .border,#faq details{background:#151d19;border-color:#24332c}
+        #products h2,#compliance h2,#about h2,#faq h2{font-weight:900;text-transform:uppercase}
+        #products p,#compliance ul,#about p,#mission-vision p,#faq p{color:#cbd5d1}
+        #products article,#compliance .border,#about .border,#mission-vision .border,#faq details{background:#151d19;border-color:#24332c}
     </style>
 </head>
 <body class="text-gray-900">
@@ -111,37 +111,8 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <h2 class="text-3xl font-bold">Core Services</h2>
-        <p class="mt-2 text-gray-600 max-w-2xl">
-            Customizable modules for startups to enterprise supply chains.
-        </p>
-        <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl border border-gray-200 hover:border-emerald-200 transition">
-                <h3 class="font-semibold text-lg">Global Sourcing</h3>
-                <p class="mt-2 text-gray-600">Vendor identification, RFQ/RFP, samples, MoQ & Incoterms advisory.</p>
-            </div>
-            <div class="p-6 rounded-2xl border border-gray-200 hover:border-emerald-200 transition">
-                <h3 class="font-semibold text-lg">Quality & Compliance</h3>
-                <p class="mt-2 text-gray-600">Factory audits, ITP/QCP, NDT & lab testing, API/ISO documentation.</p>
-            </div>
-            <div class="p-6 rounded-2xl border border-gray-200 hover:border-emerald-200 transition">
-                <h3 class="font-semibold text-lg">Freight & Customs</h3>
-                <p class="mt-2 text-gray-600">Ocean & air freight, customs brokerage, duty optimization, FTZ/ATA Carnet.</p>
-            </div>
-            <div class="p-6 rounded-2xl border border-gray-200 hover:border-emerald-200 transition">
-                <h3 class="font-semibold text-lg">Trade Finance</h3>
-                <p class="mt-2 text-gray-600">LC, SBLC, escrow, EXIM Bank coordination, risk mitigation.</p>
-            </div>
-            <div class="p-6 rounded-2xl border border-gray-200 hover:border-emerald-200 transition">
-                <h3 class="font-semibold text-lg">Warehousing & 3PL</h3>
-                <p class="mt-2 text-gray-600">Bonded/non‑bonded storage, pick‑pack, cross‑dock, Amazon FBA prep.</p>
-            </div>
-            <div class="p-6 rounded-2xl border border-gray-200 hover:border-emerald-200 transition">
-                <h3 class="font-semibold text-lg">After‑Sales & Warranty</h3>
-                <p class="mt-2 text-gray-600">Reverse logistics, RMA handling, spares shipments, AMC planning.</p>
-            </div>
-        </div>
+    <section id="services" class="side-track">
+        <div class="side-pin"><div class="side-row"><article class="g"><h2>Core Services</h2><p>Customizable modules for startups to enterprise supply chains.</p></article><article><b>1</b><h3>Global Sourcing</h3><p>Vendor identification, RFQ/RFP, samples, MoQ & Incoterms advisory.</p></article><article><b>2</b><h3>Quality & Compliance</h3><p>Factory audits, ITP/QCP, NDT & lab testing, API/ISO documentation.</p></article><article><b>3</b><h3>Freight & Customs</h3><p>Ocean & air freight, customs brokerage, duty optimization, FTZ/ATA Carnet.</p></article><article><b>4</b><h3>Trade Finance</h3><p>LC, SBLC, escrow, EXIM Bank coordination, risk mitigation.</p></article><article><b>5</b><h3>Warehousing & 3PL</h3><p>Bonded/non‑bonded storage, pick‑pack, cross‑dock, Amazon FBA prep.</p></article><article><b>6</b><h3>After‑Sales & Warranty</h3><p>Reverse logistics, RMA handling, spares shipments, AMC planning.</p></article></div></div>
     </section>
 
     <!-- Products Section -->
@@ -359,7 +330,7 @@
         (function(){
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             document.documentElement.classList.add('anim');
-            const track=document.querySelector('.doors-track'), side=document.querySelector('.side-track'), row=document.querySelector('.side-row');
+            const track=document.querySelector('.doors-track'), sides=[...document.querySelectorAll('.side-track')], rowOf=t=>t.querySelector('.side-row'), over=r=>Math.max(0,r.scrollWidth-innerWidth);
             const clamp=v=>Math.max(0,Math.min(1,v));
             const progress=t=>clamp((64-t.getBoundingClientRect().top)/Math.max(1,t.offsetHeight-innerHeight+64));
             function draw(){
@@ -367,14 +338,14 @@
                 track.querySelector('.door.l').style.transform='translateX(' + (-o) + '%)';
                 track.querySelector('.door.r').style.transform='translateX(' + o + '%)';
                 track.querySelector('.hint').style.opacity=o?0:1;
-                row.style.transform='translateX(' + (-progress(side)*Math.max(0,row.scrollWidth-innerWidth)) + 'px)';
+                sides.forEach(t=>{ const r=rowOf(t); r.style.transform='translateX(' + (-progress(t)*over(r)) + 'px)'; });
                 document.getElementById('mq').style.transform='translateX(' + (-(scrollY*.4)%600) + 'px)';
             }
-            function size(){ side.style.height=(innerHeight+Math.max(0,row.scrollWidth-innerWidth))+'px'; draw(); }
+            function size(){ sides.forEach(t=>t.style.height=(innerHeight+over(rowOf(t)))+'px'); draw(); }
             addEventListener('scroll',draw,{passive:true}); addEventListener('resize',size); addEventListener('load',size); size();
             // keyboard users: a focused link inside the doors or cards scrolls into view
             track.querySelectorAll('.doors-inside a').forEach(a=>a.addEventListener('focus',()=>scrollTo(0,track.offsetTop+(track.offsetHeight-innerHeight))));
-            row.querySelectorAll('a').forEach(a=>a.addEventListener('focus',()=>{ side.querySelector('.side-pin').scrollLeft=0; scrollTo(0,side.offsetTop-64+a.closest('article').offsetLeft); }));
+            sides.forEach(t=>rowOf(t).querySelectorAll('a').forEach(a=>a.addEventListener('focus',()=>{ t.querySelector('.side-pin').scrollLeft=0; scrollTo(0,t.offsetTop-64+a.closest('article').offsetLeft); })));
         })();
     </script>
     <script>
