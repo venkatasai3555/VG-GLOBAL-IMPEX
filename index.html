@@ -9,21 +9,37 @@
         html {
             scroll-behavior: smooth;
         }
-        .hero-bg {
-            background-image: url('https://i.imgur.com/LtjoOgO.jpeg');
-            background-size: cover;
-            background-position: center;
-            position: relative;
-        }
-        .hero-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(255, 255, 255, 0.7);
-        }
+        /* Container-door design */
+        body{background:#0b0f0d}
+        .doors-inside{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:64px 20px;color:#fff;min-height:80vh}
+        .doors-inside h1{font-size:clamp(36px,7vw,92px);font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:-.02em;max-width:14em}
+        .doors-inside p{margin-top:20px;max-width:40em;font-size:18px;color:#cbd5d1}
+        .door,.hint{display:none}
+        .anim .doors-track{height:220vh}
+        .anim .doors-pin{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden}
+        .anim .doors-inside{position:absolute;inset:0;min-height:0;padding-top:20px;padding-bottom:20px}
+        .anim .door{display:flex;align-items:center;position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;white-space:nowrap;color:#fff;font-weight:900;font-size:clamp(34px,9vw,130px);background:repeating-linear-gradient(90deg,#059669 0 34px,#047857 34px 48px)}
+        .anim .door.l{left:0;justify-content:flex-end}.anim .door.r{right:0}
+        .door i{position:absolute;top:8%;bottom:8%;width:8px;border-radius:4px;background:#d1fae5}.door.l i{right:22px}.door.r i{left:22px}
+        .anim .hint{display:block;position:absolute;bottom:60px;width:100%;text-align:center;color:#fff;font-weight:700}
+        .marq{overflow:hidden;white-space:nowrap;padding:40px 0;font-size:11vw;font-weight:900;color:transparent;-webkit-text-stroke:2px #10b981}
+        .tiles>div{background:#111714;color:#cbd5d1}.tiles>div p.font-semibold{color:#fff}
+        .side-row{display:flex;flex-wrap:wrap;gap:24px;padding:40px 6vw}
+        .side-row article{width:min(420px,88vw);min-height:380px;padding:36px;border-radius:24px;background:#f4f1ea;color:#111827;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+        .side-row article.g{background:#059669;color:#fff}
+        .side-row h2,.side-row h3{font-weight:900;text-transform:uppercase;line-height:1.05;font-size:clamp(24px,3vw,38px)}
+        .side-row b{font-size:80px;color:#059669;margin-bottom:auto;line-height:1}
+        .side-row ul{list-style:disc;padding-left:20px}.side-row a{font-weight:700;text-decoration:underline}
+        .side-row em{font-style:normal;font-size:12px;font-weight:700;background:#fff;color:#047857;border-radius:99px;padding:3px 10px;align-self:flex-start;margin-bottom:auto}
+        .anim .side-pin{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden;display:flex;align-items:center}
+        .anim .side-row{flex-wrap:nowrap;width:max-content;padding-top:0;padding-bottom:0}
+        .anim .side-row article{flex:none;width:min(420px,80vw);height:min(460px,calc(100svh - 120px));min-height:0}
+        #home,#sourcing,#services,#products,#compliance,#about,#mission,#vision,#faq{scroll-margin-top:64px}
+        #services,#products,#compliance,#about,#mission-vision,#faq{background:#0b0f0d;color:#fff}
+        #products,#compliance,#faq{background:#111714}
+        #services h2,#products h2,#compliance h2,#about h2,#faq h2{font-weight:900;text-transform:uppercase}
+        #services p,#products p,#compliance ul,#about p,#mission-vision p,#faq p{color:#cbd5d1}
+        #services .border,#products article,#compliance .border,#about .border,#mission-vision .border,#faq details{background:#151d19;border-color:#24332c}
     </style>
 </head>
 <body class="bg-white text-gray-900">
@@ -54,20 +70,24 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-bg relative overflow-hidden min-h-screen">
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
-            <div class="max-w-3xl">
-                
-                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Your Trusted Global Sourcing Agent</h1>
-                <p class="mt-5 text-lg text-gray-700">We find and vet suppliers for you in India, China, Taiwan, Vietnam and beyond, on commission. We also handle import and export.</p>
-                <div class="mt-8 flex gap-3">
-                    <a href="#contact" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-medium hover:bg-emerald-700">Find Me a Supplier</a>
-                    <a href="#services" class="px-5 py-3 rounded-xl border border-gray-300 hover:border-gray-400 bg-white">
-                        Explore Services
-                    </a>
+    <!-- Hero Section: container doors -->
+    <section id="home" class="doors-track">
+        <div class="doors-pin">
+            <div class="doors-inside">
+                <h1>Your Trusted Global Sourcing Agent</h1>
+                <p>We find and vet suppliers for you in India, China, Taiwan, Vietnam and beyond, on commission. We also handle import and export.</p>
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    <a href="#contact" class="px-5 py-3 rounded-full bg-emerald-600 text-white font-medium">Find Me a Supplier</a>
+                    <a href="#services" class="px-5 py-3 rounded-full border border-gray-500 text-white">Explore Services</a>
                 </div>
-                <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm text-gray-600">
+            </div>
+            <div class="door l" aria-hidden="true"><span>VG GLO</span><i></i></div>
+            <div class="door r" aria-hidden="true"><span>BAL</span><i></i></div>
+            <div class="hint" aria-hidden="true">Scroll to open ↓</div>
+        </div>
+    </section>
+    <div class="marq" aria-hidden="true"><div id="mq">SOURCE · SHIP · DELIVER · SOURCE · SHIP · DELIVER · SOURCE · SHIP · DELIVER ·</div></div>
+    <div class="tiles mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-sm">
                     <div class="bg-white bg-opacity-90 p-4 rounded-xl">
                         <p class="font-semibold text-gray-900">API &amp; ISO Aligned</p>
                         <p>Quality &amp; vendor audits</p>
@@ -84,32 +104,10 @@
                         <p class="font-semibold text-gray-900">24–72h Quotes</p>
                         <p>Fast, transparent pricing</p>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </div>
 
-    <section id="sourcing" class="bg-emerald-700 text-white">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-            <h2 class="text-3xl font-bold">Commission-Based Sourcing Agent</h2>
-            <p class="mt-2 text-emerald-50">You buy from the factory. We find it in India, China, Taiwan, Vietnam or elsewhere and help you close the order.</p>
-            <div class="mt-8 grid md:grid-cols-3 gap-6"><div class="p-6 rounded-2xl bg-white text-gray-900"><p class="text-2xl font-bold text-emerald-700">1</p><h3 class="mt-2 font-semibold">Send your specs</h3><p class="mt-1 text-sm text-gray-600">Product, quantity, target price and timeline.</p></div><div class="p-6 rounded-2xl bg-white text-gray-900"><p class="text-2xl font-bold text-emerald-700">2</p><h3 class="mt-2 font-semibold">We shortlist suppliers</h3><p class="mt-1 text-sm text-gray-600">We collect quotes and samples for you to compare.</p></div><div class="p-6 rounded-2xl bg-white text-gray-900"><p class="text-2xl font-bold text-emerald-700">3</p><h3 class="mt-2 font-semibold">You order</h3><p class="mt-1 text-sm text-gray-600">We earn a commission agreed with you in advance.</p></div></div>
-            <a href="#contact" class="mt-8 inline-block px-5 py-3 rounded-xl bg-white text-emerald-800 font-medium">Start a Sourcing Request</a>
-        </div>
-    </section>
-    <section id="ways" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <h2 class="text-3xl font-bold">Two Ways to Work With Us</h2>
-        <div class="mt-8 grid md:grid-cols-2 gap-6">
-            <div class="p-6 rounded-2xl border-2 border-emerald-600 bg-emerald-50">
-                <span class="px-2 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold">Featured</span>
-                <h3 class="mt-3 text-xl font-semibold">Sourcing Agent</h3>
-                <ul class="mt-3 list-disc pl-5 text-sm text-gray-700 space-y-1"><li>You buy directly from the factory</li><li>We find suppliers and collect quotes and samples</li><li>Paid by agreed commission</li></ul>
-            </div>
-            <div class="p-6 rounded-2xl border border-gray-200">
-                <h3 class="text-xl font-semibold">Import and Export</h3>
-                <ul class="mt-3 list-disc pl-5 text-sm text-gray-700 space-y-1"><li>We handle the trade for you</li><li>Freight and customs coordination</li><li>Quoted per shipment</li></ul>
-            </div>
-        </div>
+    <section id="sourcing" class="side-track">
+        <div class="side-pin"><div class="side-row"><article class="g"><h2>Commission-Based Sourcing Agent</h2><p>You buy from the factory. We find it in India, China, Taiwan, Vietnam or elsewhere and help you close the order.</p></article><article><b>1</b><h3>Send your specs</h3><p>Product, quantity, target price and timeline.</p></article><article><b>2</b><h3>We shortlist suppliers</h3><p>We collect quotes and samples for you to compare.</p></article><article><b>3</b><h3>You order</h3><p>We earn a commission agreed with you in advance.</p></article><article class="g"><em>Featured</em><h3>Sourcing Agent</h3><ul><li>You buy directly from the factory</li><li>We find suppliers and collect quotes and samples</li><li>Paid by agreed commission</li></ul><a href="#contact">Start a Sourcing Request →</a></article><article><h3>Import and Export</h3><ul><li>We handle the trade for you</li><li>Freight and customs coordination</li><li>Quoted per shipment</li></ul><a href="#contact">Get a Quote →</a></article></div></div>
     </section>
 
     <!-- Services Section -->
@@ -357,6 +355,28 @@
         </div>
     </footer>
 
+    <script>
+        (function(){
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.documentElement.classList.add('anim');
+            const track=document.querySelector('.doors-track'), side=document.querySelector('.side-track'), row=document.querySelector('.side-row');
+            const clamp=v=>Math.max(0,Math.min(1,v));
+            const progress=t=>clamp((64-t.getBoundingClientRect().top)/Math.max(1,t.offsetHeight-innerHeight+64));
+            function draw(){
+                const o=clamp((progress(track)-.05)/.7)*101;
+                track.querySelector('.door.l').style.transform='translateX(' + (-o) + '%)';
+                track.querySelector('.door.r').style.transform='translateX(' + o + '%)';
+                track.querySelector('.hint').style.opacity=o?0:1;
+                row.style.transform='translateX(' + (-progress(side)*Math.max(0,row.scrollWidth-innerWidth)) + 'px)';
+                document.getElementById('mq').style.transform='translateX(' + (-(scrollY*.4)%600) + 'px)';
+            }
+            function size(){ side.style.height=(innerHeight+Math.max(0,row.scrollWidth-innerWidth))+'px'; draw(); }
+            addEventListener('scroll',draw,{passive:true}); addEventListener('resize',size); addEventListener('load',size); size();
+            // keyboard users: a focused link inside the doors or cards scrolls into view
+            track.querySelectorAll('.doors-inside a').forEach(a=>a.addEventListener('focus',()=>scrollTo(0,track.offsetTop+(track.offsetHeight-innerHeight))));
+            row.querySelectorAll('a').forEach(a=>a.addEventListener('focus',()=>{ side.querySelector('.side-pin').scrollLeft=0; scrollTo(0,side.offsetTop-64+a.closest('article').offsetLeft); }));
+        })();
+    </script>
     <script>
         async function handleSubmit(event) {
             event.preventDefault();
